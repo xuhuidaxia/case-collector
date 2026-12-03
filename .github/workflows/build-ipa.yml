@@ -1,0 +1,57 @@
+name: 构建温州案件 IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 安装依赖
+        working-directory: case-collector/ios-app
+        run: npm install
+
+      - name: 生成 iOS 工程
+        working-directory: case-collector/ios-app
+        run: npx cap add ios
+
+      - name: 同步 Web 资源
+        working-directory: case-collector/ios-app
+        run: npx cap sync ios
+
+      - name: 编译 App（不签名，供巨魔/轻松签使用）
+        working-directory: case-collector/ios-app
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: 打包 IPA
+        working-directory: case-collector/ios-app
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr WenZhouCase.ipa Payload
+
+      - name: 上传 IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: WenZhouCase-IPA
+          path: case-collector/ios-app/WenZhouCase.ipa
+          retention-days: 90
