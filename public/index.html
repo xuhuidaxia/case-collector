@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="温州案件">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <title>温州土地纠纷·独生子女案件检索</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">§</div>
+      <div>
+        <h1>温州案件检索</h1>
+        <p>土地纠纷 × 独生子女 · 公开裁判文书聚合</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="badge live" id="liveBadge">● 实时连接中</span>
+      <span class="badge" id="statusBadge">就绪</span>
+      <button class="btn ghost" id="notifyBtn">开启通知</button>
+      <button class="btn" id="collectBtn">自动采集</button>
+    </div>
+  </header>
+
+  <div class="notice install" id="installTip" style="display:none">
+    <strong>安装到手机主屏幕：</strong><span id="installText">iiPhone 用 Safari 打开 → 点底部分享按钮 → 「添加到主屏幕」，即可像 App 一样全屏使用并接收新案件通知。</span>
+  </div>
+
+  <div class="notice">
+    <strong>数据边界：</strong>本系统只采集公开可检索的裁判文书转载页（裁判文书网公开内容、天眼查、法律快车、找法网、维基文库、北大法宝等），
+    无法覆盖未上网、已下架或需授权的数据库。案号均可点击回溯原始来源核对。
+  </div>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="card filters">
+    <div class="filter-row">
+      <input type="text" id="q" placeholder="搜索案号、法院、当事人、关键词…" style="flex:2">
+      <select id="district"><option value="">全部地区</option></select>
+      <select id="cause"><option value="">全部案由</option></select>
+      <select id="onlyChild">
+        <option value="">全部类型</option>
+        <option value="1">仅独生子女相关</option>
+      </select>
+      <button class="btn ghost" id="resetBtn">重置</button>
+    </div>
+    <div class="filter-row secondary">
+      <label>年份 <input type="number" id="yearFrom" placeholder="起" style="width:80px"> — <input type="number" id="yearTo" placeholder="止" style="width:80px"></label>
+      <label>排序 <select id="sort">
+        <option value="year">年份（新→旧）</option>
+        <option value="court">法院</option>
+        <option value="district">地区</option>
+      </select></label>
+      <span class="counter" id="counter"></span>
+      <button class="btn ghost" id="exportBtn">导出 CSV</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div id="liveBanner" class="live-banner" style="display:none"></div>
+    <ul class="case-list" id="caseList"></ul>
+  </section>
+
+  <section class="card log-card">
+    <h3>采集日志 <button class="btn sm ghost" id="logBtn">刷新</button></h3>
+    <pre id="logBox">暂无采集日志</pre>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
